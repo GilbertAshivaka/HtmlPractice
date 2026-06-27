@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Heart Animation</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #000; }
+  </style>
+</head>
+<body>
+  <!-- the <path> your script queries -->
+  <svg viewBox="0 0 600 552" width="0" height="0">
+    <path class="path" d="M300,150 C300,50 450,50 450,150 C450,250 300,350 300,400 C300,350 150,250 150,150 C150,50 300,50 300,150 Z" />
+  </svg>
+
+  <!-- dependencies (no install needed) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- variables your snippet expects -->
+  <script>
+    const VerticalAlignSection = [];
+    const tl = gsap.timeline({ repeat: -1, yoyo: true, repeatDelay: 0.6 });
+    const random = gsap.utils.random;
+  </script>
+
+  <!-- your code (populates VerticalAlignSection + sets up the GSAP timeline) -->
+  <script src="heartanimation.js"></script>
+
+  <!-- minimal three.js renderer to actually show the points -->
+  <script>
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.1, 1000);
+    camera.position.z = 100;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(innerWidth, innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    // Build a soft, round "glow" sprite so each particle is a fuzzy dot
+    // instead of a hard square — this is what gives the TikTok look.
+    function makeGlowTexture() {
+      const c = document.createElement("canvas");
+      c.width = c.height = 64;
+      const ctx = c.getContext("2d");
+      const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, "rgba(255,255,255,1)");
+      g.addColorStop(0.3, "rgba(255,120,200,0.8)");
+      g.addColorStop(1, "rgba(255,51,153,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 64, 64);
+      return new THREE.CanvasTexture(c);
+    }
+
+    // one BufferGeometry whose positions we refresh from VerticalAlignSection each frame
+    const geometry = new THREE.BufferGeometry().setFromPoints(VerticalAlignSection);
+    const material = new THREE.PointsMaterial({
+      color: 0xff3399,
+      size: 2.5,
+      map: makeGlowTexture(),
+      blending: THREE.AdditiveBlending, // overlapping glows add up -> bright core
+      transparent: true,
+      depthWrite: false                 // stops particles from hiding each other
+    });
+    const points = new THREE.Points(geometry, material);
+    scene.add(points);
+
+    const positions = geometry.attributes.position;
+    function animate() {
+      requestAnimationFrame(animate);
+      // GSAP mutates the Vector3 objects; copy their live values into the buffer
+      for (let i = 0; i < VerticalAlignSection.length; i++) {
+        const v = VerticalAlignSection[i];
+        positions.setXYZ(i, v.x, v.y, v.z);
+      }
+      positions.needsUpdate = true;
+      points.rotation.y = Math.sin(Date.now() * 0.0005) * 0.25; // gentle sway
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    addEventListener("resize", () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+  </script>
+</body>
+</html>

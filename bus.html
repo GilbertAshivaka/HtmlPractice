@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="busStyle.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container"> 
+        <h1 class="my-4">Admin Dashboard</h1>
+        
+        <!-- Add Bus -->
+        <h3 class="my-4">Add Bus</h3>
+        <form action="add_bus.php" method="post">
+            <div class="form-group">
+                <label for="bus_name">Bus Name:</label>
+                <input type="text" class="form-control" id="bus_name" name="bus_name" required>
+            </div>
+            <div class="form-group">
+                <label for="bus_number">Bus Number:</label>
+                <input type="text" class="form-control" id="bus_number" name="bus_number" pattern="[A-Z0-9]{6}" title="Bus number should be exactly 6 alphanumeric characters." required>
+                <small class="form-text text-muted">Enter exactly 6 alphanumeric characters (e.g., KDKO6H).</small>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Bus</button>
+        </form>
+        
+        <!-- Add Route -->
+        <h3 class="my-4">Add Route</h3>
+        <form action="add_route.php" method="post">
+            <div class="form-group">
+                <label for="source">Source:</label>
+                <input type="text" class="form-control" id="source" name="source" required>
+            </div>
+            <div class="form-group">
+                <label for="destination">Destination:</label>
+                <input type="text" class="form-control" id="destination" name="destination" required>
+            </div>
+            <div class="form-group">
+                <label for="departure_time">Departure Time:</label>
+                <input type="datetime-local" class="form-control" id="departure_time" name="departure_time" required>
+            </div>
+            <div class="form-group">
+                <label for="arrival_time">Arrival Time:</label>
+                <input type="datetime-local" class="form-control" id="arrival_time" name="arrival_time" required>
+            </div>
+            <div class="form-group">
+                <label for="bus_id">Bus ID:</label>
+                <input type="number" class="form-control" id="bus_id" name="bus_id" required>
+            </div>
+            <div class="form-group">
+                <label for="price">Price:</label>
+                <input type="number" class="form-control" id="price" name="price" step="0.01" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Route</button>
+        </form>
+        
+        <!-- Add Customer -->
+        <h3 class="my-4">Add Customer</h3>
+        <form action="add_customer.php" method="post">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="contact_info">Contact Info:</label>
+                <input type="text" class="form-control" id="contact_info" name="contact_info" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Customer</button>
+        </form>
+        
+        <!-- Book Ticket -->
+        <h3 class="my-4">Book Ticket</h3>
+        <form action="book_ticket.php" method="post">
+            <div class="form-group">
+                <label for="customer_id">Customer ID:</label>
+                <input type="number" class="form-control" id="customer_id" name="customer_id" required>
+            </div>
+            <div class="form-group">
+                <label for="route_id">Route ID:</label>
+                <input type="number" class="form-control" id="route_id" name="route_id" required>
+            </div>
+            <div class="form-group">
+                <label for="seat_number">Seat Number:</label>
+                <input type="text" class="form-control" id="seat_number" name="seat_number" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Book Now</button>
+        </form>
+        
+        <!-- Check PNR -->
+        <h3 class="my-4">Check PNR</h3>
+        <form action="check_pnr.php" method="get">
+            <div class="form-group">
+                <label for="pnr_code">PNR Code:</label>
+                <input type="text" class="form-control" id="pnr_code" name="pnr_code" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Check Status</button>
+        </form>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
